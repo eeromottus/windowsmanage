@@ -1,0 +1,51 @@
+---
+- name: Disable Joplin update notifications for all users
+  ansible.windows.win_powershell:
+    script: |
+      $Ansible.Changed = $false
+
+      if (Get-Process -Name Joplin -ErrorAction SilentlyContinue) {
+          Write-Output "Joplin is running. Skipping configuration."
+          return
+      }
+
+      $profiles = Get-CimInstance Win32_UserProfile |
+          Where-Object { -not $_.Special }
+
+      foreach ($profile in $profiles) {
+
+          $path = Join-Path $profile.LocalPath `
+              ".config\joplin-desktop\settings.json"
+
+          if (-not (Test-Path $path)) {
+              continue
+          }
+
+          $settings = Get-Content $path -Raw |
+              ConvertFrom-Json
+
+          if ($settings.autoUpdateEnabled -ne $false) {
+
+              Copy-Item $path "$path.bak" -Force
+
+              $settings | Add-Member `
+                  -NotePropertyName "autoUpdateEnabled" `
+                  -NotePropertyValue $false `
+                  -Force
+
+              $json = $settings | ConvertTo-Json -Depth 100
+
+              [System.IO.File]::WriteAllText(
+                  $path,
+                  $json,
+                  [System.Text.UTF8Encoding]::new($false)
+              )
+
+              $Ansible.Changed = $true
+
+              Write-Output "Updated: $path"
+          }
+          else {
+              Write-Output "Already configured: $path"
+          }
+      }
