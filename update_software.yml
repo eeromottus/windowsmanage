@@ -80,8 +80,8 @@
         product: "Notepad++*"
         arguments: "/S"
 
-      - name_skip: Microsoft Teams
-        version: "1.26.31901"
+      - name: MSTeams
+        version: "26304.1207.5384.858"
         source: url
         source_url: "https://go.microsoft.com/fwlink/?linkid=2243204&clcid=0x409"
         installer: "TeamsBootstrapper.exe"
