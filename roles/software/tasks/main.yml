@@ -1,6 +1,6 @@
 ---
 - name: Install software packages
   ansible.builtin.include_tasks: install_one.yml
-  loop: "{{ software_packages }}"
+  loop: "{{ software_packages | selectattr('name', 'defined') | list }}"
   loop_control:
     loop_var: software

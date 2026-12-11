@@ -30,7 +30,7 @@
     idsoftware_install: >-
       {{
         (idsoftware_installed.output | length == 0) or
-        ((idsoftware_installed.output[0] | trim) != (open_eid_version | string | trim))
+        ((idsoftware_installed.output[0] | trim) != (DigiDoc_version | string | trim))
       }}
 
 - name: Download Open-EID installer
@@ -42,7 +42,7 @@
 - name: Install Open-EID
   ansible.windows.win_package:
     path: "{{ idsoftware_temp_dir }}\\Open-EID-{{ idsoftware_installer_version }}.exe"
-    arguments: "/quiet /norestart"
+    arguments: "/quiet /norestart AutoUpdate=0"
     state: present
   when: idsoftware_install
 

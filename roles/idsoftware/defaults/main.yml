@@ -1,7 +1,8 @@
 ---
-open_eid_version: "3.20.0.5503"
+#open_eid_version: "3.20.0.5503"
+DigiDoc_version: "4.11.2.5443"
 idsoftware_installer_version: "26.8.27.8434"
-
-idsoftware_url: "https://installer.id.ee/media/win/Open-EID-26.8.27.8434.exe"
+idsoftware_url_net: "https://installer.id.ee/media/win/Open-EID-26.11.0.8443.exe"
+idsoftware_url: "https://installer.id.ee/media/win/Open-EID-26.11.0.8443.exe"
 
 idsoftware_temp_dir: "C:\\install\\open-eid"

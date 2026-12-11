@@ -2,7 +2,7 @@
 - name: Detect online Windows computers quietly
   hosts: windows
   gather_facts: false
-
+  tags: always
   tasks:
     - name: Check whether SSH port is reachable
       ansible.builtin.wait_for:
@@ -36,7 +36,7 @@
         arguments: "/qn /norestart"
 
       - name: Google Chrome
-        version: "156.0.8078.48"
+        version: "158.0.8127.109"
         source: url
         id: Google.Chrome
         installer: "GoogleChrome.msi"
@@ -80,8 +80,8 @@
         product: "Notepad++*"
         arguments: "/S"
 
-      - name: Microsoft Teams
-        version: "1.26.21803"
+      - name_skip: Microsoft Teams
+        version: "1.26.31901"
         source: url
         source_url: "https://go.microsoft.com/fwlink/?linkid=2243204&clcid=0x409"
         installer: "TeamsBootstrapper.exe"
@@ -107,6 +107,7 @@
         arguments: "/S /allusers"
 
   roles:
-    - software
-    - rustdesk
-    - idsoftware
+    - role: software
+    - role: rustdesk
+    - role: idsoftware
+      tags: idsoftware
