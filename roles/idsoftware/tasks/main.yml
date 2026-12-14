@@ -1,9 +1,4 @@
 ---
-- name: Create temporary directory
-  ansible.windows.win_file:
-    path: "{{ idsoftware_temp_dir }}"
-    state: directory
-
 - name: Check installed DigiDoc4 version
   ansible.windows.win_powershell:
     script: |
@@ -32,6 +27,12 @@
         (idsoftware_installed.output | length == 0) or
         ((idsoftware_installed.output[0] | trim) != (DigiDoc_version | string | trim))
       }}
+
+- name: Create temporary directory
+  ansible.windows.win_file:
+    path: "{{ idsoftware_temp_dir }}"
+    state: directory
+  when: idsoftware_install
 
 - name: Download Open-EID installer
   ansible.windows.win_get_url:
