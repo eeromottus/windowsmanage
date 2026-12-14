@@ -1,12 +1,13 @@
 ---
 rustdesk_version: "1.5.5"
 software_temp_root: "C:\\install\\Rusdesk"
-installer: "rustdesk-1.5.5-x86_64.exe"
+installer: "rustdesk-1.5.5-x86_64.msi"
 url: "http://docker01/Rustdesk/{{ installer }}"
 rustdesk_installer_path: "{{ software_temp_root }}\\{{ installer }}"
 
 rustdesk_install_arguments:
-  - "--silent-install"
+  - "/qn"
+  - "/norestart"
 
 rustdesk_exe_paths:
   - 'C:\Program Files\RustDesk\rustdesk.exe'

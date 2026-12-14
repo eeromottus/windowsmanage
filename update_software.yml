@@ -36,7 +36,7 @@
         arguments: "/qn /norestart"
 
       - name: Google Chrome
-        version: "14"
+        version: "158.0.8127.109"
         source: url
         id: Google.Chrome
         installer: "GoogleChrome_14_12.msi"
@@ -80,17 +80,17 @@
         arguments: "/S"
 
       - name: MSTeams
-        version: "25304.1207.5384.858"
+        version: "26304.1207.5384.858"
         source: url
         source_url: "https://go.microsoft.com/fwlink/?linkid=2243204&clcid=0x409"
         installer: "TeamsBootstrapper_14_12.exe "
-        product: "Microsoft Teams*"
+        product: "MSTeams"
         detect_file: ""
         detect_appx: "MSTeams"
         arguments: "-p"
 
       - name: Zoom Workplace
-        version: "6.2.48556"
+        version: "7.2.51704"
         source: url
         source_url: "https://zoom.us/client/latest/ZoomInstallerFull.msi?archType=x64"
         installer: "ZoomInstallerFull_14_12.msi"
