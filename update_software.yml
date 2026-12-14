@@ -29,17 +29,17 @@
   vars:
     software_packages:
       - name: LibreOffice
-        version: "26.8.1"
+        version: "26.8.3"
         source: url
-        installer: "LibreOffice.msi"
+        installer: "LibreOffice_26_8_3.msi"
         product: "LibreOffice*"
         arguments: "/qn /norestart"
 
       - name: Google Chrome
-        version: "158.0.8127.109"
+        version: "14"
         source: url
         id: Google.Chrome
-        installer: "GoogleChrome.msi"
+        installer: "GoogleChrome_14_12.msi"
         product: "Google Chrome*"
         detect_file: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
         detect_appx: ""
@@ -47,13 +47,12 @@
 
 
       - name: 7-Zip
-        version: "26.02"
+        version: "26.06"
         source: url
         id: 7zip.7zip
-        source_url: "https://www.7-zip.org/a/7z2501-x64.msi"
-        installer: "7zip.msi"
+        installer: "7z2606-x64.exe"
         product: "7-Zip*"
-        arguments: "/qn /norestart"
+        arguments: "/S"
 
       - name: SumatraPDF
         version: "3.6.1"
@@ -73,28 +72,28 @@
         arguments: "/qn /norestart"
 
       - name: Notepad++
-        version: "8.9.8"
+        version: "8.9.9"
         source: url
         source_url: "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.7/npp.8.9.7.Installer.x64.exe"
-        installer: "npp.8.9.8.Installer.x64.exe"
+        installer: "npp.8.9.9.Installer.x64.exe"
         product: "Notepad++*"
         arguments: "/S"
 
       - name: MSTeams
-        version: "26304.1207.5384.858"
+        version: "25304.1207.5384.858"
         source: url
         source_url: "https://go.microsoft.com/fwlink/?linkid=2243204&clcid=0x409"
-        installer: "TeamsBootstrapper.exe"
+        installer: "TeamsBootstrapper_14_12.exe "
         product: "Microsoft Teams*"
         detect_file: ""
         detect_appx: "MSTeams"
         arguments: "-p"
 
       - name: Zoom Workplace
-        version: "7.2.48556"
+        version: "6.2.48556"
         source: url
         source_url: "https://zoom.us/client/latest/ZoomInstallerFull.msi?archType=x64"
-        installer: "ZoomInstallerFull.msi"
+        installer: "ZoomInstallerFull_14_12.msi"
         product: "Zoom Workplace*"
         arguments: "/qn /norestart"
 
@@ -102,7 +101,7 @@
         version: "3.7.21"
         source: url
         source_url: "https://github.com/laurent22/joplin/releases/download/v3.6.16/Joplin-Setup-3.6.16.exe"
-        installer: "JoplinSetup.exe"
+        installer: "JoplinSetup_3.7.21.exe"
         product: "Joplin*"
         arguments: "/S /allusers"
 

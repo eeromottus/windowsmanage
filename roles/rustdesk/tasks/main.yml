@@ -68,9 +68,19 @@
         {{ rustdesk_installed_version | default('not installed', true) }}
       - "Required version: {{ rustdesk_version }}"
       - "Install required: {{ rustdesk_install_required }}"
+
+- name: Create temp directory - {{ software.name }}
+  ansible.windows.win_file:
+    path: "{{ software_temp_root }}"
+    state: directory
+  when:
+    - rustdesk_install_required | bool
+
+
+
 - name: Download RustDesk MSI
   ansible.windows.win_get_url:
-    url: "https://github.com/rustdesk/rustdesk/releases/download/{{ rustdesk_version }}/rustdesk-{{ rustdesk_version }}-x86_64.msi"
+    url: "{{ url }}"
     dest: "{{ rustdesk_installer_path }}"
     force: false
   when: rustdesk_install_required | bool
@@ -82,6 +92,13 @@
     state: present
   register: rustdesk_install_result
   when: rustdesk_install_required | bool
+
+- name: Remove temp files - {{ software.name }}
+  ansible.windows.win_file:
+    path: "{{ rustdesk_installer_path }}"
+    state: absent
+  when:
+    - rustdesk_install_required | bool    
 
 - name: Create RustDesk configuration directory
   ansible.windows.win_file:
