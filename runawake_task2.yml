@@ -4,6 +4,23 @@
   gather_facts: false
 
   tasks:
+    - name: Configure lid close action on laptops
+      ansible.windows.win_shell: |
+        $chassis = (Get-CimInstance Win32_SystemEnclosure).ChassisTypes
+
+        if ($chassis | Where-Object { $_ -in @(8,9,10,14,30,31,32) }) {
+          powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+
+    - name: Enable wake timers on AC power
+      ansible.windows.win_command: >
+        powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1
+
+    - name: Apply power settings
+      ansible.windows.win_command: >
+        powercfg /setactive SCHEME_CURRENT
+
     - name: Get wake task state
       ansible.windows.win_shell: |
         (Get-ScheduledTask -TaskName "Daily Wake and Keep Awake").State
