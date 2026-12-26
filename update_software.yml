@@ -36,7 +36,7 @@
         arguments: "/qn /norestart"
 
       - name: Google Chrome
-        version: "158.0.8127.109"
+        version: "159.0.8154.113"
         source: url
         id: Google.Chrome
         installer: "GoogleChrome_14_12.msi"
